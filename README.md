@@ -45,3 +45,14 @@ tail ~/Library/Logs/substack-sync.log
 ```
 
 remove: `launchctl bootout gui/$(id -u)/com.frank.substack-sync`
+
+## bundle (for the writer advisor)
+
+packs every saved post into 4 files a claude.ai project can hold: `posts-catalog.md` (one row per post) + `posts-<pub>.md` (full text per substack, oldest first)
+
+```bash
+.venv/bin/python bundle.py ~/Documents/memory/writer/advisor-context
+```
+
+- manual, not scheduled: run it after new posts, then re-upload those 4 files
+- only overwrites those 4 files; re-runs with no new posts are byte-identical
