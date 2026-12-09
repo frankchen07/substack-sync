@@ -1,0 +1,4 @@
+{"posts": [
+  {"slug": "members-only", "audience": "only_paid", "type": "newsletter"},
+  {"slug": "la-eats", "audience": "everyone", "type": "newsletter"}
+], "nextCursor": null}
