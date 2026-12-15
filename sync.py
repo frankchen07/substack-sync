@@ -17,8 +17,6 @@ from bs4 import BeautifulSoup
 from markdownify import markdownify
 
 CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
-# exists only while the last real run had a failure; ~/.zshrc prints it in every new terminal
-FAILED_FLAG = Path("~/Library/Logs/substack-sync.failed").expanduser()
 
 
 @dataclass
@@ -159,12 +157,7 @@ def main():
             continue
         print(f"{datetime.now():%Y-%m-%d %H:%M} {pub}: {stats.written} written, "
               f"{stats.unchanged} unchanged, {stats.skipped} skipped{' (dry run)' if args.dry_run else ''}")
-    if args.dry_run:
-        sys.exit(1 if failed else 0)
-    if failed:
-        FAILED_FLAG.write_text(f"{datetime.now():%Y-%m-%d %H:%M} {', '.join(failed)}\n")
-        sys.exit(1)
-    FAILED_FLAG.unlink(missing_ok=True)
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":
